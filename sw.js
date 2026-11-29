@@ -7,7 +7,6 @@ const ASSETS_TO_CACHE = [
     '/assets/dock-island/dock-island.css',
     '/assets/dock-island/dock-island.js',
     '/assets/js/script.js',
-    '/assets/js/ui-haptics.js',
     '/assets/js/dock-nav.js',
     '/about.js',
     '/about.css',
