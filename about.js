@@ -10,7 +10,7 @@ function initAboutStaircase() {
       title: 'Harry Otieno Mokaya',
       designation: 'Software & Junior DevOps Engineer· Founder, Craftedke',
       quote:
-        "I'm a Software Engineer from Nairobi with roots in Migori County. I'm the founder of Craftedke, where I build digital products and explore different areas of technology. For me, the best part is turning ideas into something real that people can interact with and benefit from.",
+        "I'm a Software Engineer from Nairobi with roots in Migori County. I'm the founder of Crafted, where I build digital products and explore different areas of technology. For me, the best part is turning ideas into something real that people can interact with and benefit from.",
       src: 'assets/img/chillen.webp',
       alt: 'me',
     },
