@@ -1,0 +1,26 @@
+{
+  "name": "portfolio-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:dock": "vite build",
+    "dev:dock": "vite build --watch",
+    "preview": "python3 -m http.server 8080"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "motion": "^12.23.24",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "tailwind-merge": "^3.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.17",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "@vitejs/plugin-react": "^5.1.0",
+    "tailwindcss": "^4.1.17",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.2"
+  }
+}
