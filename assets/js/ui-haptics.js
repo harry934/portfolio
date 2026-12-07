@@ -18,6 +18,7 @@
     '.stc-side-btn',
     '.stc-slide',
     '.stc-dot',
+    '.dock-pill-item',
     '.dock-mobile-pill a',
     '.portfolio-desktop-notch-nav a',
     '.icon-content a',
