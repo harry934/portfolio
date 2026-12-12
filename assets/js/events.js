@@ -17,7 +17,7 @@ const EVENTS_CONFIG = [
     { key: 'moi-day', date: '10-10', name: 'Moi Day / Huduma Day', desc: 'Service and volunteerism.', emoji: '🇰🇪', particles: false },
     { key: 'mashujaa-day', date: '10-20', name: 'Mashujaa Day', desc: 'Honoring our heroes.', emoji: '🦸🏾‍♂️', particles: true },
     { key: 'jamhuri-day', date: '12-12', name: 'Jamhuri Day', desc: 'Kenya\'s Republic Day.', emoji: '🇰🇪', particles: true },
-    { key: 'christmas', date: '12-25', name: 'Christmas Day', desc: 'Merry Christmas and Happy Holidays!', emoji: '🎄', particles: true },
+    { key: 'christmas', date: '12-25', name: 'Christmas Day', desc: 'Happy Holidays!', emoji: '🎄', particles: true },
     { key: 'nye', date: '12-31', name: 'New Year\'s Eve', desc: 'Ringing in the new year.', emoji: '🥂', particles: true },
 
     // 🌍 International Awareness Days
@@ -86,12 +86,41 @@ class EventThemeEngine {
         
         // 2. Inject components
         this.injectBanner();
-        this.injectWidget();
         
         // 3. Init particles if enabled for this event
         if (this.activeEvent.particles) {
             this.initParticles();
         }
+    }
+
+    getBannerHeadline(event) {
+        const custom = {
+            christmas: 'Merry Christmas!',
+            'new-year': 'Happy New Year!',
+            nye: 'Happy New Year\'s Eve!',
+            valentines: 'Happy Valentine\'s Day!',
+            'star-wars': 'Happy Star Wars Day!',
+            'us-independence': 'Happy 4th of July!',
+            remembrance: 'Remembering on Remembrance Day'
+        };
+        if (custom[event.key]) return custom[event.key];
+        return `Happy ${event.name}!`;
+    }
+
+    getBannerSubtitle(event) {
+        const headline = this.getBannerHeadline(event);
+        const desc = event.desc.trim();
+        if (!desc) return '';
+
+        const descLower = desc.toLowerCase();
+        const headlineLower = headline.toLowerCase().replace(/[!?.]/g, '');
+        if (descLower.replace(/[!?.]/g, '') === headlineLower) return '';
+
+        if (/^(happy|merry)\s/i.test(desc) && event.key !== 'christmas') {
+            return '';
+        }
+
+        return desc.endsWith('.') ? desc : `${desc}.`;
     }
 
     injectBanner() {
@@ -100,14 +129,20 @@ class EventThemeEngine {
             return;
         }
 
+        const headline = this.getBannerHeadline(this.activeEvent);
+        const subtitle = this.getBannerSubtitle(this.activeEvent);
+        const subtitleMarkup = subtitle
+            ? `<span class="event-banner-desc"><span class="event-banner-sep" aria-hidden="true">·</span>${subtitle}</span>`
+            : '';
+
         const banner = document.createElement('div');
         banner.id = 'event-banner';
         banner.className = 'event-banner';
         banner.innerHTML = `
             <div class="event-banner-content">
                 <span class="event-banner-emoji">${this.activeEvent.emoji}</span>
-                <span class="event-banner-title">${this.activeEvent.name}</span>
-                <span class="event-banner-desc">: ${this.activeEvent.desc}</span>
+                <span class="event-banner-title">${headline}</span>
+                ${subtitleMarkup}
             </div>
             <button class="event-banner-close" aria-label="Dismiss">&times;</button>
         `;
@@ -148,60 +183,6 @@ class EventThemeEngine {
         document.documentElement.style.setProperty('--banner-offset', '0px');
         sessionStorage.setItem(`event_banner_dismissed_${this.activeEvent.key}`, 'true');
         setTimeout(() => banner.remove(), 500);
-    }
-
-    injectWidget() {
-        const todayStr = new Date().toDateString();
-        // Limit expanded view to once per day per event
-        const hasSeenExpanded = localStorage.getItem(`event_widget_expanded_${this.activeEvent.key}_${todayStr}`);
-
-        const widget = document.createElement('div');
-        widget.id = 'event-widget';
-        widget.className = 'event-widget';
-        
-        // Formatted date
-        const d = new Date();
-        const dateString = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
-
-        widget.innerHTML = `
-            <!-- Badge Mode -->
-            <div class="event-widget-badge">
-                <span class="event-widget-badge-emoji">${this.activeEvent.emoji}</span>
-                <span class="event-widget-badge-text">Today's Celebration</span>
-            </div>
-            
-            <!-- Card Mode -->
-            <div class="event-widget-card">
-                <div class="event-widget-card-header">
-                    <div class="event-widget-card-title">
-                        ${this.activeEvent.emoji} ${this.activeEvent.name}
-                    </div>
-                    <button class="event-widget-card-close">Dismiss</button>
-                </div>
-                <div class="event-widget-card-date">${dateString}</div>
-                <div class="event-widget-card-desc">${this.activeEvent.desc}</div>
-            </div>
-        `;
-        
-        document.body.appendChild(widget);
-
-        // Animate in
-        setTimeout(() => {
-            widget.classList.add('visible');
-            if (!hasSeenExpanded) {
-                widget.classList.add('expanded');
-                localStorage.setItem(`event_widget_expanded_${this.activeEvent.key}_${todayStr}`, 'true');
-            }
-        }, 1000);
-
-        // Bind events
-        widget.querySelector('.event-widget-badge').addEventListener('click', () => {
-            widget.classList.add('expanded');
-        });
-
-        widget.querySelector('.event-widget-card-close').addEventListener('click', () => {
-            widget.classList.remove('expanded');
-        });
     }
 
     initParticles() {

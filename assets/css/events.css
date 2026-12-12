@@ -361,6 +361,12 @@ body[data-event] .contact-form textarea:focus {
 .event-banner-desc {
     opacity: 0.9;
     font-weight: 400;
+    text-transform: none;
+}
+
+.event-banner-sep {
+    margin: 0 0.35rem;
+    opacity: 0.75;
 }
 
 .event-banner-close {
@@ -389,167 +395,24 @@ body[data-event] .contact-form textarea:focus {
         padding: 0.5rem 2.5rem 0.5rem 1rem;
     }
     .event-banner-content {
-        flex-direction: column;
-        gap: 0.2rem;
-        align-items: flex-start;
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 0.15rem;
+    }
+    .event-banner-sep {
+        display: none;
     }
     .event-banner-desc {
-        display: none; /* Hide description on very small screens to save space */
+        flex-basis: 100%;
+        text-align: center;
+        font-size: 0.85em;
+        opacity: 0.85;
     }
 }
 
 
 /* ============================================================
-   4. EVENT WIDGET ("Today's Celebration")
-   ============================================================ */
-
-.event-widget {
-    position: fixed;
-    bottom: 30px;
-    right: 30px;
-    z-index: 998; /* Just below back-to-top */
-    font-family: 'Inter', sans-serif;
-    transform: translateY(120%);
-    opacity: 0;
-    transition: transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.5s ease;
-}
-
-.event-widget.visible {
-    transform: translateY(0);
-    opacity: 1;
-}
-
-/* Badge Mode (Collapsed) */
-.event-widget-badge {
-    background: var(--bg-white);
-    border: 1px solid #f0f0f0;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-    border-radius: 50px;
-    padding: 0.5rem 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    cursor: pointer;
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.event-widget-badge:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 15px 30px var(--event-glow);
-}
-
-.event-widget-badge-emoji {
-    font-size: 1.2rem;
-}
-
-.event-widget-badge-text {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--text-main);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-/* Card Mode (Expanded) */
-.event-widget-card {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 280px;
-    background: var(--bg-white);
-    border: 1px solid #f0f0f0;
-    border-top: 3px solid var(--event-accent);
-    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
-    border-radius: 12px;
-    padding: 1.5rem;
-    display: none; /* toggled by JS */
-    opacity: 0;
-    transform: translateY(10px) scale(0.95);
-    transform-origin: bottom right;
-    transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.event-widget.expanded .event-widget-card {
-    display: block;
-    /* Force reflow for animation */
-    animation: popIn 0.3s forwards cubic-bezier(0.165, 0.84, 0.44, 1);
-}
-
-.event-widget.expanded .event-widget-badge {
-    display: none;
-}
-
-@keyframes popIn {
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-.event-widget-card-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 0.5rem;
-}
-
-.event-widget-card-title {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.95rem;
-    font-weight: 800;
-    color: var(--text-main);
-}
-
-.event-widget-card-date {
-    font-size: 0.7rem;
-    color: var(--text-muted);
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.event-widget-card-desc {
-    font-size: 0.85rem;
-    color: var(--text-muted);
-    line-height: 1.5;
-    margin-bottom: 1rem;
-}
-
-.event-widget-card-close {
-    background: none;
-    border: none;
-    color: var(--text-muted);
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    padding: 0;
-    transition: color 0.2s;
-}
-
-.event-widget-card-close:hover {
-    color: var(--event-accent);
-}
-
-@media (max-width: 768px) {
-    .event-widget {
-        bottom: calc(1.25rem + env(safe-area-inset-bottom));
-        right: 15px;
-    }
-    .event-widget-badge-text {
-        display: none; /* Emoji only on mobile */
-    }
-    .event-widget-badge {
-        padding: 0.6rem;
-    }
-}
-
-
-/* ============================================================
-   5. PARTICLE SYSTEM LAYER
+   4. PARTICLE SYSTEM LAYER
    ============================================================ */
 
 .event-particles {
@@ -570,38 +433,7 @@ body[data-event] .contact-form textarea:focus {
 
 
 /* ============================================================
-   6. DARK MODE ADJUSTMENTS
-   Ensures event colors remain visible and harmonious in dark mode.
-   ============================================================ */
-
-@media (prefers-color-scheme: dark) {
-    /* If the main site implements dark mode, tweak widget backgrounds here */
-    body.dark-mode .event-widget-badge,
-    body.dark-mode .event-widget-card {
-        background: #1a1a1a;
-        border-color: #333;
-    }
-    
-    body.dark-mode .event-widget-badge-text,
-    body.dark-mode .event-widget-card-title {
-        color: #fff;
-    }
-    
-    body.dark-mode .event-widget-card-date,
-    body.dark-mode .event-widget-card-desc {
-        color: #aaa;
-    }
-    
-    body.dark-mode .event-widget-card-close {
-        color: #aaa;
-    }
-    body.dark-mode .event-widget-card-close:hover {
-        color: var(--event-accent-2); /* Use lighter accent in dark mode */
-    }
-}
-
-/* ============================================================
-   7. ADMIN PREVIEW WIDGET
+   5. ADMIN PREVIEW WIDGET
    ============================================================ */
    
 .event-preview-panel {
